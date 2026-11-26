@@ -31,13 +31,14 @@ export const whatsappIaUrl = `https://wa.me/${site.whatsapp}?text=${encodeURICom
 
 export const nav = [
   { label: "Servicios", href: "#servicios" },
-  { label: "Metodología", href: "#metodologia" },
   { label: "Casos", href: "#casos" },
+  { label: "Metodología", href: "#metodologia" },
   { label: "Preguntas", href: "#preguntas" },
 ];
 
 export const hero = {
-  badge: data.hero.etiqueta,
+  // El lema (data.hero.etiqueta) ya aparece en el título de la pestaña y el footer.
+  badge: "Webs · Tiendas online · Sistemas · IA",
   title: data.hero.titular,
   subtitle: data.hero.subtitular,
   cta: data.hero.boton_primario,
@@ -47,100 +48,77 @@ export const hero = {
 
 export const problem = {
   label: "El problema",
-  title: "¿Tu operación depende de hojas de cálculo y herramientas que no se adaptan a ti?",
+  title: "¿Tu negocio vive en WhatsApp y Excel?",
   bridge: "¿Te suena?",
   bridgeCta: "Así lo resolvemos",
   items: [
     {
+      icon: "search-x",
+      title: "No te encuentran en internet",
+      text: "Te buscan en Google y aparece tu competencia.",
+    },
+    {
+      icon: "messages",
+      title: "Vendes solo por mensajes",
+      text: "Respondes DMs uno por uno y se pierden pedidos.",
+    },
+    {
       icon: "layers",
       title: "Información dispersa",
-      text: "Las ventas están en un Excel, el stock en otro y los clientes en el WhatsApp de alguien.",
+      text: "Ventas, stock y clientes en Excels y chats distintos.",
     },
     {
-      icon: "repeat",
-      title: "Trabajo repetido",
-      text: "Copias y pegas datos entre herramientas, y tarde o temprano se cuela un error.",
-    },
-    {
-      icon: "puzzle",
-      title: "Herramientas que se quedan cortas",
-      text: "Pagas por funciones que no usas y te faltan justo las que necesitas.",
-    },
-    {
-      icon: "eye-off",
-      title: "Decisiones a ciegas",
-      text: "No sabes cuánto hay en almacén ni cuánto te deben hasta revisarlo a mano.",
+      icon: "plug",
+      title: "Cobras y facturas a mano",
+      text: "Confirmas cada Yape uno por uno y emites facturas a mano.",
     },
   ],
 };
+
+// Ícono y enlace de cada servicio (por id del JSON).
+const serviceIcons: Record<string, string> = {
+  "web-corporativa": "building",
+  "landing-page": "megaphone",
+  "rediseno-web": "refresh",
+  "tienda-shopify-woocommerce": "shopping-bag",
+  ecommerce: "smartphone",
+  "catalogo-whatsapp": "book-open",
+  "erp-crm": "layout-dashboard",
+  "agentes-ia-whatsapp": "message-circle",
+  integraciones: "plug",
+};
+
+type ServiceLinkData = { label: string; href: string; external: boolean };
+const example = (slug: string): ServiceLinkData => ({
+  label: "Ver ejemplo",
+  href: `#caso-${slug}`,
+  external: false,
+});
+const serviceLinks: Record<string, ServiceLinkData> = {
+  "landing-page": example("landing-dental"),
+  ecommerce: example("tienda-online"),
+  "catalogo-whatsapp": example("catalogo-whatsapp"),
+  "erp-crm": example("sistema-gestion"),
+  "agentes-ia-whatsapp": { label: "Probar IA", href: whatsappIaUrl, external: true },
+};
+
+const serviceItems = data.servicios.items.map((s) => ({
+  id: s.id,
+  icon: serviceIcons[s.id] ?? "box",
+  title: s.titulo,
+  text: s.descripcion,
+  link: serviceLinks[s.id] ?? null,
+  group: s.grupo,
+}));
 
 export const services = {
   label: "Servicios",
   title: data.servicios.titulo,
-  subtitle: data.servicios.subtitulo,
-  customCta: "Agenda tu diagnóstico",
-  items: data.servicios.items.map((s, i) => ({
-    id: s.id,
-    icon: ["layout-dashboard", "smartphone", "message-circle", "box"][i] ?? "box",
-    title: s.titulo,
-    text: s.descripcion,
-    // Lo que incluye (sale de la propia descripción).
-    tags:
-      [
-        ["Ventas", "Inventario", "Cobranzas", "Atención al cliente"],
-        ["Compra desde el celular", "Pasarelas de pago", "Logística"],
-        ["Atención 24/7", "Conectado a tu catálogo", "Cotizaciones"],
-        [],
-      ][i] ?? [],
-    // Enlace de cada servicio: su caso de uso o, para la IA, probarla por WhatsApp.
-    link:
-      [
-        { label: "Ver ejemplo", href: "#caso-sistema-gestion", external: false },
-        { label: "Ver ejemplo", href: "#caso-tienda-online", external: false },
-        { label: "Probar IA", href: whatsappIaUrl, external: true },
-        null,
-      ][i] ?? null,
+  // Agrupados en el orden en que aparecen en el JSON.
+  groups: [...new Set(serviceItems.map((s) => s.group))].map((name) => ({
+    name,
+    items: serviceItems.filter((s) => s.group === name),
   })),
-};
-
-export const comparison = {
-  label: "Comparación",
-  title: "¿Cuándo conviene software a medida?",
-  aspectLabel: "Aspecto",
-  recommended: "Recomendado",
-  generic: {
-    title: "Herramientas genéricas",
-    subtitle: "Excel, Notion, Shopify, CRMs comerciales",
-  },
-  custom: {
-    title: "Software a medida",
-    subtitle: "Construido para tu operación",
-  },
-  // Cada fila compara un mismo aspecto en las dos opciones.
-  rows: [
-    {
-      aspect: "Adaptación",
-      generic: "Tú te adaptas a la herramienta",
-      custom: "La herramienta se adapta a tu proceso",
-    },
-    {
-      aspect: "Funciones",
-      generic: "Módulos y licencias que no usas",
-      custom: "Solo lo que tu operación necesita",
-    },
-    {
-      aspect: "Datos",
-      generic: "Datos repartidos en varias aplicaciones",
-      custom: "Todo centralizado en un solo sistema",
-    },
-    {
-      aspect: "Integraciones",
-      generic: "Integraciones limitadas o armadas con parches",
-      custom: "Conectado con WhatsApp, pagos y lo que ya usas",
-    },
-  ],
-  note: "Si recién empiezas y tu proceso es simple, una herramienta genérica puede bastar.",
-  noteCta: "En el diagnóstico gratuito te decimos con honestidad qué te conviene",
 };
 
 export const process = {
@@ -155,14 +133,26 @@ export const process = {
 
 export const cases = {
   label: "Casos de uso",
-  title: "Situaciones que resolvemos",
-  subtitle: "Proyectos que hemos construido. Entra a cada demo y pruébalos tú mismo.",
+  title: "Pruébalo tú mismo",
+  subtitle: "Proyectos que hemos construido, con demos en vivo.",
   demoCta: "Ver demo en vivo",
   items: [
     {
+      slug: "landing-dental",
+      title: "Landing page para clínica dental",
+      tags: ["Presencia web", "Anuncios", "WhatsApp", "Formulario"],
+      image: "/casos/landing-dental.webp",
+      width: 1280,
+      height: 624,
+      alt: "Landing page de una clínica dental con botón para reservar cita y botón de WhatsApp",
+      url: "/demo/landing",
+      before: "pagas anuncios que llevan a tu Instagram y los interesados se pierden entre mensajes.",
+      after: "una página pensada para el anuncio, con reserva de cita y WhatsApp a un clic.",
+    },
+    {
       slug: "tienda-online",
-      title: "Tienda online",
-      tags: ["E-commerce", "Carrito de compras", "Buscador"],
+      title: "Tienda online a medida",
+      tags: ["Vende en línea", "E-commerce", "Carrito de compras", "Buscador"],
       image: "/casos/tienda-online.webp",
       width: 1280,
       height: 624,
@@ -173,8 +163,8 @@ export const cases = {
     },
     {
       slug: "catalogo-whatsapp",
-      title: "Catálogo con cotización por WhatsApp",
-      tags: ["Catálogo web", "WhatsApp", "Cotizaciones"],
+      title: "Catálogo con pedido por WhatsApp",
+      tags: ["Vende en línea", "Catálogo web", "WhatsApp", "Cotizaciones"],
       image: "/casos/catalogo-whatsapp.webp",
       width: 1280,
       height: 583,
@@ -185,8 +175,8 @@ export const cases = {
     },
     {
       slug: "sistema-gestion",
-      title: "Sistema de gestión",
-      tags: ["ERP", "Usuarios y accesos", "En la nube"],
+      title: "ERP / Sistema de gestión",
+      tags: ["Sistemas a medida", "ERP", "Usuarios y accesos", "En la nube"],
       image: "/casos/sistema-gestion.webp",
       width: 1280,
       height: 624,
@@ -201,53 +191,44 @@ export const cases = {
 export const faq = {
   label: "Preguntas frecuentes",
   title: "Lo que suelen preguntarnos",
-  helpTitle: "¿No encuentras tu respuesta?",
-  helpText: "Escríbenos y te respondemos en el día.",
+  helpTitle: "¿Otra duda?",
   helpCta: "Pregúntanos por WhatsApp",
   items: [
     {
       q: "¿Cuánto demora un proyecto?",
-      a: "Depende del alcance. Un sistema sencillo suele estar listo en 4 a 8 semanas y uno más completo, como un ERP, entre 3 y 6 meses. Trabajamos por etapas, así que empiezas a usar partes del sistema antes de que termine todo.",
+      a: "Depende del proyecto: una landing, días; un sistema, meses. Te damos el plazo exacto en la propuesta.",
     },
     {
       q: "¿Cuánto cuesta?",
-      a: "Depende del alcance y de la complejidad de tu operación. Tras el diagnóstico gratuito recibes una propuesta con precio cerrado, sin costos ocultos, que se paga por etapas a medida que avanzamos.",
+      a: "Depende del alcance. Tras el diagnóstico recibes un precio cerrado, que pagas por etapas.",
     },
     {
       q: "¿El código es mío?",
-      a: "Sí. Al completar el pago del proyecto, el sistema, su código fuente y tus datos son tuyos. Puedes seguir trabajando con nosotros o con quien prefieras.",
+      a: "Sí. Al terminar el pago, tu web o sistema y tus datos son tuyos. En Shopify, la tienda queda a tu nombre.",
     },
     {
-      q: "¿Se integra con lo que ya uso?",
-      a: "Sí. Conectamos el sistema con WhatsApp, pasarelas de pago, facturación y otras herramientas que ya uses, según el caso.",
+      q: "¿Y después del lanzamiento?",
+      a: "Te enseñamos a usarlo y damos garantía. Luego puedes contratar soporte mensual.",
     },
     {
-      q: "¿Qué pasa después de la puesta en marcha?",
-      a: "Capacitamos a tu equipo y te acompañamos con un periodo de garantía para corregir cualquier error sin costo. Después puedes contratar un plan de soporte mensual para mantenimiento y nuevas mejoras.",
+      q: "¿Siempre necesito software a medida?",
+      a: "No. Si recién empiezas, una web o una tienda suele bastar. Lo a medida conviene cuando tu negocio ya creció.",
     },
   ],
 };
 
 export const contact = {
   title: data.cta_final.titulo,
-  subtitle: data.cta_final.subtitulo,
-  checks: [
-    "Revisamos cómo trabajas hoy",
-    "Te decimos si conviene a medida o no",
-    "Recibes los siguientes pasos por escrito",
-  ],
-  cta: data.cta_final.boton,
-  chatPrompt: "¿Prefieres chatear?",
+  checks: ["Analizamos tu negocio", "Te recomendamos la mejor opción", "Te enviamos los pasos a seguir"],
+  chatLink: "o escríbenos por WhatsApp",
   form: {
     name: "Nombre",
-    namePh: "Tu nombre",
     company: "Empresa",
-    companyPh: "Nombre de tu empresa",
     phone: "WhatsApp",
     phonePh: "999 999 999",
-    message: "¿Qué quieres digitalizar?",
-    messagePh: "Cuéntanos en pocas palabras",
+    message: "¿Qué necesitas?",
+    messagePh: "Ej.: una tienda online, una landing para mis anuncios…",
     submit: "Agenda tu diagnóstico gratis",
-    note: "Sin costo y sin compromiso",
+    note: "Sin compromiso",
   },
 };

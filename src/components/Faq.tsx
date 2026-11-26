@@ -9,7 +9,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="preguntas" className="border-t border-line py-20">
+    <section id="preguntas" className="border-t border-line py-14 sm:py-16">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         {/* Columna izquierda: título y salida a WhatsApp (fija al bajar en escritorio) */}
         <div className="lg:sticky lg:top-28 lg:self-start">
@@ -18,12 +18,11 @@ export function Faq() {
 
           <div className="mt-8 border-t border-line pt-6 lg:mt-10">
             <p className="font-medium">{faq.helpTitle}</p>
-            <p className="mt-1 text-sm text-muted">{faq.helpText}</p>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-4 inline-flex items-center gap-2 text-sm font-medium text-fg transition-colors hover:text-accent-soft"
+              className="group mt-3 inline-flex items-center gap-2 text-sm font-medium text-fg transition-colors hover:text-accent-soft"
             >
               <MessageCircle className="size-4 text-accent-soft" aria-hidden="true" />
               {faq.helpCta}
@@ -59,7 +58,7 @@ export function Faq() {
                       {num}
                     </span>
                     <span
-                      className={`flex-1 text-base font-medium transition-colors duration-200 sm:text-lg ${
+                      className={`flex-1 text-base font-semibold transition-colors duration-200 sm:text-lg ${
                         isOpen ? "text-fg" : "text-fg/80 group-hover:text-fg"
                       }`}
                     >

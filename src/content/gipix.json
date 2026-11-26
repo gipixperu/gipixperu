@@ -1,18 +1,18 @@
 {
   "empresa": {
     "nombre": "GiPiX",
-    "eslogan": "Software a medida hecho en Perú",
+    "eslogan": "Webs, tiendas y sistemas hechos en Perú",
     "ubicacion": "Lima, Perú",
     "correo": "contacto@gipixperu.com",
     "web": "www.gipixperu.com"
   },
   "hero": {
-    "etiqueta": "Software a medida hecho en Perú",
-    "titular": "Digitaliza tu operación con software construido para tu negocio",
-    "subtitular": "Deja atrás las plantillas rígidas y los procesos desconectados. Diseñamos y desarrollamos ERP/CRM, tiendas online, agentes de IA para WhatsApp y sistemas 100% adaptados a tu forma de trabajar.",
+    "etiqueta": "Webs, tiendas y sistemas hechos en Perú",
+    "titular": "Tu negocio en digital: de tu primera web a tu propio sistema",
+    "subtitular": "Creamos webs, tiendas en Shopify o WooCommerce, sistemas a medida y agentes de IA para WhatsApp. Empiezas con lo que necesitas hoy y creces cuando lo necesites.",
     "boton_primario": "Solicitar diagnóstico gratuito",
     "boton_secundario": "Probar IA para tu empresa",
-    "microcopy": "Sin compromiso de contratar · Atención directa en Lima y todo el Perú."
+    "microcopy": "Sin compromiso · Atención en todo el Perú"
   },
   "clientes": {
     "titulo": "Empresas que ya digitalizaron su operación con nosotros",
@@ -28,50 +28,84 @@
     "subtitulo": "Construimos herramientas prácticas para vender más, controlar tu inventario y automatizar tareas repetitivas.",
     "items": [
       {
-        "id": "erp-crm",
-        "titulo": "ERP / CRM a medida",
-        "descripcion": "Controla ventas, inventario, cobranzas y atención al cliente desde una sola plataforma. Adaptamos el sistema a tus flujos y reportes reales, sin pagar ni lidiar con módulos innecesarios."
+        "id": "web-corporativa",
+        "grupo": "Presencia web",
+        "titulo": "Web corporativa",
+        "descripcion": "Tu empresa en internet: quiénes son, qué ofrecen y cómo contactarlos."
+      },
+      {
+        "id": "landing-page",
+        "grupo": "Presencia web",
+        "titulo": "Landing page",
+        "descripcion": "Una página para tus anuncios, con WhatsApp y formulario."
+      },
+      {
+        "id": "rediseno-web",
+        "grupo": "Presencia web",
+        "titulo": "Rediseño de web",
+        "descripcion": "Modernizamos tu web vieja o lenta y la adaptamos al celular."
+      },
+      {
+        "id": "tienda-shopify-woocommerce",
+        "grupo": "Vende en línea",
+        "titulo": "Tienda en Shopify o WooCommerce",
+        "descripcion": "Tu tienda lista rápido, con Culqi, Izipay o Mercado Pago, Yape y envíos por distrito."
       },
       {
         "id": "ecommerce",
-        "titulo": "Ecommerce orientado a conversión",
-        "descripcion": "Tiendas online rápidas y optimizadas para comprar desde el celular, donde hoy ocurre la mayoría del comercio digital en Perú. Integramos tu catálogo, pasarelas de pago y logística sin las limitaciones de una plantilla genérica."
+        "grupo": "Vende en línea",
+        "titulo": "Ecommerce a medida",
+        "descripcion": "Tiendas rápidas, pensadas para comprar desde el celular, con pagos y envíos integrados."
+      },
+      {
+        "id": "catalogo-whatsapp",
+        "grupo": "Vende en línea",
+        "titulo": "Catálogo con pedido por WhatsApp",
+        "descripcion": "Muestra tus productos y recibe pedidos por WhatsApp, sin pago en línea."
+      },
+      {
+        "id": "erp-crm",
+        "grupo": "Sistemas a medida",
+        "titulo": "Sistemas de gestión y ERP",
+        "descripcion": "Reservas, inventario, punto de venta o un ERP completo, adaptado a cómo trabajas."
       },
       {
         "id": "agentes-ia-whatsapp",
+        "grupo": "Sistemas a medida",
         "titulo": "Agentes de IA para WhatsApp",
-        "descripcion": "Asistentes virtuales conectados a tu catálogo y sistemas internos que atienden 24/7 por WhatsApp. Responden consultas con información real de tu negocio, cotizan y ayudan a cerrar más ventas automáticamente."
+        "descripcion": "Atienden 24/7 por WhatsApp con la información real de tu negocio y cotizan por ti."
       },
       {
-        "id": "desarrollos-personalizados",
-        "titulo": "Desarrollos personalizados",
-        "descripcion": "¿Shopify, Notion o tu CRM actual se quedaron cortos? Creamos desde cero la plataforma exacta que tu operación necesita para crecer sin cuellos de botella."
+        "id": "integraciones",
+        "grupo": "Sistemas a medida",
+        "titulo": "Integraciones",
+        "descripcion": "Yape, Plin, pasarelas de pago, facturación electrónica, píxel de Meta y Analytics."
       }
     ]
   },
   "metodologia": {
-    "titulo": "Un proceso claro, paso a paso y sin sorpresas",
+    "titulo": "Un proceso sin sorpresas",
     "subtitulo": "Trabajamos con entregas visibles para que tengas control total desde el primer día.",
     "pasos": [
       {
         "paso": 1,
         "titulo": "Diagnóstico",
-        "descripcion": "Analizamos tu operación actual, detectamos cuellos de botella y definimos qué necesita realmente tu equipo."
+        "descripcion": "Entendemos tu negocio y qué necesitas."
       },
       {
         "paso": 2,
         "titulo": "Propuesta",
-        "descripcion": "Presentamos un plan con alcance definido, cronograma realista e inversión transparente antes de escribir una línea de código."
+        "descripcion": "Alcance, plazos y precio claros antes de empezar."
       },
       {
         "paso": 3,
         "titulo": "Desarrollo",
-        "descripcion": "Construimos tu sistema por etapas con avances frecuentes y demostrables para validar cada función contigo."
+        "descripcion": "Diseñamos y construimos; tú validas cada avance."
       },
       {
         "paso": 4,
         "titulo": "Acompañamiento",
-        "descripcion": "Ponemos el sistema en marcha, capacitamos a tu equipo y brindamos soporte continuo para que la plataforma evolucione con tu empresa."
+        "descripcion": "Publicamos, te enseñamos a usarlo y damos soporte."
       }
     ]
   },
@@ -97,8 +131,8 @@
     ]
   },
   "cta_final": {
-    "titulo": "¿Listo para ordenar y digitalizar tu operación?",
-    "subtitulo": "Cuéntanos qué necesitas resolver y te ayudamos a definir la mejor solución técnica para tu empresa. Sin compromiso de contratar.",
+    "titulo": "¿Listo para llevar tu negocio al siguiente nivel?",
+    "subtitulo": "Cuéntanos qué necesitas resolver y te decimos qué solución le conviene a tu empresa.",
     "boton": "Escríbenos ahora"
   }
 }

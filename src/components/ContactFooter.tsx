@@ -8,8 +8,9 @@ const labelCls = "text-sm font-medium text-fg";
 
 export function ContactCta() {
   const f = contact.form;
+  // Sin margen superior: la sección de preguntas ya deja su propio espacio debajo.
   return (
-    <section id="contacto" className="py-20">
+    <section id="contacto" className="pb-16">
       <Container>
         <div className="relative overflow-hidden rounded-3xl border border-accent/25 bg-surface px-4 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
           {/* Brillo naranja de fondo */}
@@ -27,8 +28,7 @@ export function ContactCta() {
               <h2 className="text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
                 {contact.title}
               </h2>
-              <p className="mt-4 max-w-md text-muted">{contact.subtitle}</p>
-              <ul className="mt-8 space-y-3 text-sm">
+              <ul className="mt-6 space-y-3 text-sm">
                 {contact.checks.map((c) => (
                   <li key={c} className="flex items-center gap-3">
                     <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/15">
@@ -38,23 +38,6 @@ export function ContactCta() {
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-10 border-t border-line pt-6">
-                <p className="text-sm text-muted">{contact.chatPrompt}</p>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mt-2 inline-flex items-center gap-2 text-sm font-medium text-fg transition-colors hover:text-accent-soft"
-                >
-                  <MessageCircle className="size-4 text-accent-soft" aria-hidden="true" />
-                  {contact.cta}
-                  <ArrowRight
-                    className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
             </div>
 
             {/* Maqueta: sin envío real por ahora */}
@@ -70,7 +53,6 @@ export function ContactCta() {
                       name="nombre"
                       type="text"
                       autoComplete="name"
-                      placeholder={f.namePh}
                       className={field}
                     />
                   </div>
@@ -83,7 +65,6 @@ export function ContactCta() {
                       name="empresa"
                       type="text"
                       autoComplete="organization"
-                      placeholder={f.companyPh}
                       className={field}
                     />
                   </div>
@@ -123,7 +104,23 @@ export function ContactCta() {
                     aria-hidden="true"
                   />
                 </button>
-                <p className="text-center text-xs text-muted">{f.note}</p>
+                <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-muted">
+                  <span>{f.note}</span>
+                  <span aria-hidden="true">·</span>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1.5 transition-colors hover:text-accent-soft"
+                  >
+                    <MessageCircle className="size-3.5 text-accent-soft" aria-hidden="true" />
+                    {contact.chatLink}
+                    <ArrowRight
+                      className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
               </div>
             </form>
           </div>
@@ -197,7 +194,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-surface">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+      <Container className="grid gap-8 py-10 sm:grid-cols-2 sm:py-12 lg:gap-10 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo className="text-2xl" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">{site.tagline}</p>

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # caché de herramientas de diseño
 /.impeccable/
+
+# Material de trabajo (capturas originales, logos). No se sube: contiene datos personales.
+/recursos/

@@ -53,12 +53,12 @@ export function Process() {
   }, [last]);
 
   return (
-    <section id="metodologia" className="border-t border-line py-20">
+    <section id="metodologia" className="border-t border-line py-14 sm:py-16">
       <Container>
         <SectionLabel>{process.label}</SectionLabel>
         <SectionTitle>{process.title}</SectionTitle>
 
-        <ol ref={listRef} className="mt-14 grid lg:grid-cols-4">
+        <ol ref={listRef} className="mt-10 grid lg:grid-cols-4">
           {steps.map((s, i) => {
             const Icon = stepIcons[i] ?? Search;
             const lit = progress >= i - 0.001;
@@ -105,15 +105,8 @@ export function Process() {
                 </span>
 
                 {/* Texto */}
-                <div className="pt-1.5 lg:pt-6">
-                  <p
-                    className={`text-xs font-medium uppercase tracking-[0.18em] transition-colors duration-300 ${
-                      lit ? "text-accent-soft" : "text-muted"
-                    }`}
-                  >
-                    Paso {i + 1}
-                  </p>
-                  <h3 className="mt-2 flex flex-wrap items-center gap-2 text-lg font-semibold leading-snug lg:justify-center">
+                <div className="pt-3.5 lg:pt-5">
+                  <h3 className="flex flex-wrap items-center gap-2 text-lg font-semibold lg:justify-center">
                     {s.title}
                     {i === 0 && (
                       <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent-soft">
