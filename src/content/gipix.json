@@ -1,0 +1,104 @@
+{
+  "empresa": {
+    "nombre": "GiPiX",
+    "eslogan": "Software a medida hecho en Perú",
+    "ubicacion": "Lima, Perú",
+    "correo": "contacto@gipixperu.com",
+    "web": "www.gipixperu.com"
+  },
+  "hero": {
+    "etiqueta": "Software a medida hecho en Perú",
+    "titular": "Digitaliza tu operación con software construido para tu negocio",
+    "subtitular": "Deja atrás las plantillas rígidas y los procesos desconectados. Diseñamos y desarrollamos ERP/CRM, tiendas online, agentes de IA para WhatsApp y sistemas 100% adaptados a tu forma de trabajar.",
+    "boton_primario": "Solicitar diagnóstico gratuito",
+    "boton_secundario": "Probar IA para tu empresa",
+    "microcopy": "Sin compromiso de contratar · Atención directa en Lima y todo el Perú."
+  },
+  "clientes": {
+    "titulo": "Empresas que ya digitalizaron su operación con nosotros",
+    "lista": [
+      "LATAM Energy Services",
+      "Beca Azul Ingenieros y Consultores",
+      "TopBeauty Cosmetics & Personal Care Solutions",
+      "Mech Perú"
+    ]
+  },
+  "servicios": {
+    "titulo": "Soluciones diseñadas para escalar tu negocio",
+    "subtitulo": "Construimos herramientas prácticas para vender más, controlar tu inventario y automatizar tareas repetitivas.",
+    "items": [
+      {
+        "id": "erp-crm",
+        "titulo": "ERP / CRM a medida",
+        "descripcion": "Controla ventas, inventario, cobranzas y atención al cliente desde una sola plataforma. Adaptamos el sistema a tus flujos y reportes reales, sin pagar ni lidiar con módulos innecesarios."
+      },
+      {
+        "id": "ecommerce",
+        "titulo": "Ecommerce orientado a conversión",
+        "descripcion": "Tiendas online rápidas y optimizadas para comprar desde el celular, donde hoy ocurre la mayoría del comercio digital en Perú. Integramos tu catálogo, pasarelas de pago y logística sin las limitaciones de una plantilla genérica."
+      },
+      {
+        "id": "agentes-ia-whatsapp",
+        "titulo": "Agentes de IA para WhatsApp",
+        "descripcion": "Asistentes virtuales conectados a tu catálogo y sistemas internos que atienden 24/7 por WhatsApp. Responden consultas con información real de tu negocio, cotizan y ayudan a cerrar más ventas automáticamente."
+      },
+      {
+        "id": "desarrollos-personalizados",
+        "titulo": "Desarrollos personalizados",
+        "descripcion": "¿Shopify, Notion o tu CRM actual se quedaron cortos? Creamos desde cero la plataforma exacta que tu operación necesita para crecer sin cuellos de botella."
+      }
+    ]
+  },
+  "metodologia": {
+    "titulo": "Un proceso claro, paso a paso y sin sorpresas",
+    "subtitulo": "Trabajamos con entregas visibles para que tengas control total desde el primer día.",
+    "pasos": [
+      {
+        "paso": 1,
+        "titulo": "Diagnóstico",
+        "descripcion": "Analizamos tu operación actual, detectamos cuellos de botella y definimos qué necesita realmente tu equipo."
+      },
+      {
+        "paso": 2,
+        "titulo": "Propuesta",
+        "descripcion": "Presentamos un plan con alcance definido, cronograma realista e inversión transparente antes de escribir una línea de código."
+      },
+      {
+        "paso": 3,
+        "titulo": "Desarrollo",
+        "descripcion": "Construimos tu sistema por etapas con avances frecuentes y demostrables para validar cada función contigo."
+      },
+      {
+        "paso": 4,
+        "titulo": "Acompañamiento",
+        "descripcion": "Ponemos el sistema en marcha, capacitamos a tu equipo y brindamos soporte continuo para que la plataforma evolucione con tu empresa."
+      }
+    ]
+  },
+  "diferenciales": {
+    "titulo": "¿Por qué elegir GiPiX?",
+    "items": [
+      {
+        "titulo": "Ingeniería sólida, no parches",
+        "descripcion": "Desarrollamos arquitectura limpia, segura y escalable para que tu software funcione sin caídas ni improvisaciones."
+      },
+      {
+        "titulo": "Cercanía con tu negocio",
+        "descripcion": "Entendemos primero cómo vendes y operas antes de proponer tecnología."
+      },
+      {
+        "titulo": "Compromiso con los plazos",
+        "descripcion": "Trabajamos con cronogramas claros y comunicación directa en cada etapa del proyecto."
+      },
+      {
+        "titulo": "Evolución continua",
+        "descripcion": "Tu sistema no queda congelado: crece y se adapta conforme aumenta tu volumen de operaciones."
+      }
+    ]
+  },
+  "cta_final": {
+    "titulo": "¿Listo para ordenar y digitalizar tu operación?",
+    "subtitulo": "Cuéntanos qué necesitas resolver y te ayudamos a definir la mejor solución técnica para tu empresa. Sin compromiso de contratar.",
+    "boton": "Escríbenos ahora"
+  }
+}
