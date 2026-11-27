@@ -11,7 +11,6 @@ export const site = {
   whatsappDisplay: "+51 967 150 541", // cómo se muestra escrito en la página
   whatsappText: "Hola, quiero agendar un diagnóstico gratis.",
   whatsappIaText: "Hola, quiero probar un agente de IA para mi empresa.",
-  year: 2026,
 };
 
 // Redes del footer. Para ocultar una, bórrala de la lista. Íconos disponibles:
@@ -31,6 +30,7 @@ export const whatsappIaUrl = `https://wa.me/${site.whatsapp}?text=${encodeURICom
 
 export const nav = [
   { label: "Servicios", href: "#servicios" },
+  { label: "Clientes", href: "#clientes" },
   { label: "Casos", href: "#casos" },
   { label: "Metodología", href: "#metodologia" },
   { label: "Preguntas", href: "#preguntas" },
@@ -129,6 +129,51 @@ export const process = {
     title: p.titulo,
     text: p.descripcion,
   })),
+};
+
+// Sección "Nosotros" (entre Casos y Metodología): perfil profesional resumido.
+// Fotos en public/equipo/. width/height: tamaño real del archivo.
+// zoom/focus: acercan la foto hacia la cara cuando es de medio cuerpo, para que todas
+// se vean con el mismo encuadre en el círculo (focus = punto que queda al centro).
+export const team = {
+  label: "Nosotros",
+  title: "Las personas detrás de GiPiX",
+  members: [
+    {
+      name: "Cristian Paredes",
+      role: "Fundador · Gestión de proyectos",
+      photo: "/equipo/cristian-paredes.jpg",
+      width: 400,
+      height: 400,
+      zoom: 1.7,
+      focus: "50% 22%",
+      education: "Ing. Mecatrónica – Pontificia Universidad Católica del Perú (PUCP)",
+      highlights: [
+        "Ingeniero de proyectos de automatización en minería (Orica, Epiroc)",
+        "Planificación, control y liderazgo de equipos",
+        "Certificaciones en gestión ágil, AWS y Power BI",
+      ],
+      skills: ["Gest. proyectos", "Met. ágiles", "Automatización", "Cloud", "IA"],
+      linkedin: "https://www.linkedin.com/in/cristian-paredes-go",
+    },
+    {
+      name: "Roberth Bardales",
+      role: "Cofundador · Desarrollo y sistemas",
+      photo: "/equipo/roberth-bardales.png",
+      width: 800,
+      height: 800,
+      zoom: 1,
+      focus: "50% 50%",
+      education: "Ing. de Sistemas – Universidad Nacional Federico Villarreal (UNFV)",
+      highlights: [
+        "Desarrollo full stack de e-commerce, inventarios, ventas y RRHH",
+        "Integraciones con pasarelas de pago (Mercado Pago), chatbots e IA",
+        "Despliegue y administración de servidores Linux",
+      ],
+      skills: ["Python", "Django", "PostgreSQL", "Linux", "APIs", "IA"],
+      linkedin: "https://www.linkedin.com/in/roberth-bar",
+    },
+  ],
 };
 
 // Sección "Clientes" (antes de Casos). Logos en public/clientes/ (PNG transparente o SVG).

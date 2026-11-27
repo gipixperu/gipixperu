@@ -1,7 +1,8 @@
 import { Check, Globe, Mail, MapPin, MessageCircle } from "lucide-react";
 import { contact, nav, site, social, whatsappUrl } from "@/content/site";
-import { Container, Logo, WhatsAppIcon } from "./ui";
+import { Container, Logo, WhatsAppIcon, linkedinPaths } from "./ui";
 import { ContactForm } from "./ContactForm";
+import { CurrentYear } from "./CurrentYear";
 
 export function ContactCta() {
   // Sin margen superior: la sección de preguntas ya deja su propio espacio debajo.
@@ -76,13 +77,7 @@ const footerLink = "text-muted transition-colors hover:text-accent-soft";
 // Iconos de marca con el mismo trazo que lucide (lucide-react ya no incluye marcas).
 // Incluye redes que hoy no se muestran, para poder volver a activarlas solo desde site.ts.
 const socialPaths: Record<"linkedin" | "instagram" | "facebook" | "tiktok", React.ReactNode> = {
-  linkedin: (
-    <>
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect x="2" y="9" width="4" height="12" />
-      <circle cx="4" cy="4" r="2" />
-    </>
-  ),
+  linkedin: linkedinPaths,
   instagram: (
     <>
       <rect x="2" y="2" width="20" height="20" rx="5" />
@@ -146,7 +141,8 @@ export function Footer() {
         <nav aria-label="Pie de página">
           <h3 className="text-base font-medium uppercase tracking-[0.18em] text-fg">Navegación</h3>
           <ul className="mt-4 space-y-4 text-[17px]">
-            {nav.map((l) => (
+            {/* El menú de arriba ya tiene el botón de contacto; aquí se agrega como enlace */}
+            {[...nav, { label: "Contacto", href: "#contacto" }].map((l) => (
               <li key={l.href}>
                 <a href={l.href} className={footerLink}>
                   {l.label}
@@ -181,7 +177,7 @@ export function Footer() {
 
       <div className="border-t border-line">
         <Container className="py-5 pr-20 text-[15px] text-muted">
-          © {site.year} {site.name}. Todos los derechos reservados.
+          © <CurrentYear /> {site.name}. Todos los derechos reservados.
         </Container>
       </div>
     </footer>

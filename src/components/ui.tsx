@@ -166,3 +166,30 @@ export function WhatsAppIcon({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+// Trazos del logo de LinkedIn (mismo estilo que lucide, que ya no incluye marcas).
+// Se comparten entre el footer y la sección Nosotros.
+export const linkedinPaths = (
+  <>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </>
+);
+
+export function LinkedInIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {linkedinPaths}
+    </svg>
+  );
+}
