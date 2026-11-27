@@ -10,11 +10,15 @@ export const site = {
   whatsapp: "51967150541", // número con código de país (51 = Perú), sin +
   whatsappDisplay: "+51 967 150 541", // cómo se muestra escrito en la página
   whatsappText: "Hola, quiero agendar un diagnóstico gratis.",
-  whatsappIaText: "Hola, quiero probar un agente de IA para mi empresa.",
+  whatsappIa: "15552051741", // número de prueba del chatbot de IA (+1 555 205 1741)
+  whatsappIaText: "Hola", // el chatbot de prueba atiende consultas de cosméticos
 };
 
 // Redes del footer. Para ocultar una, bórrala de la lista. Íconos disponibles:
 // linkedin, instagram, facebook, tiktok. [Reemplazar] el "#" de TikTok por su enlace.
+// Crédito de desarrollo en la franja inferior del footer.
+export const developer = { email: "roberthbardales@gmail.com" };
+
 export const social = [
   { name: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/gipix/" },
   { name: "TikTok", icon: "tiktok", href: "#" },
@@ -24,7 +28,8 @@ export const whatsappUrl =`https://wa.me/${site.whatsapp}?text=${encodeURICompon
   site.whatsappText,
 )}`;
 
-export const whatsappIaUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+// Botones "Prueba nuestra IA" / "Probar IA": abren el chatbot de prueba, no el WhatsApp comercial.
+export const whatsappIaUrl = `https://wa.me/${site.whatsappIa}?text=${encodeURIComponent(
   site.whatsappIaText,
 )}`;
 
@@ -157,7 +162,7 @@ export const team = {
       linkedin: "https://www.linkedin.com/in/cristian-paredes-go",
     },
     {
-      name: "Roberth Bardales",
+      name: "Russell Bardales",
       role: "Cofundador · Desarrollo y sistemas",
       photo: "/equipo/roberth-bardales.png",
       width: 800,
@@ -322,6 +327,9 @@ export const contact = {
     company: "Empresa",
     phone: "WhatsApp",
     phonePh: "999 999 999",
+    email: "Correo",
+    emailPh: "tu@correo.com",
+    optional: "(opcional)",
     message: "¿Qué necesitas?",
     messagePh: "Ej.: una tienda online, una landing para mis anuncios…",
     submit: "Agenda tu diagnóstico gratis",

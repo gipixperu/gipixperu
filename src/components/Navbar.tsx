@@ -140,7 +140,7 @@ export function Navbar() {
             href="#contacto"
             className="group max-sm:!hidden !py-2 !text-[15px] !transition-[background-color,transform] !duration-150 active:scale-[0.97]"
           >
-            Agenda tu diagnóstico
+            Cotiza tu proyecto
             <ArrowRight
               aria-hidden="true"
               className="-mr-1 size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
@@ -204,7 +204,7 @@ export function Navbar() {
                 href="#contacto"
                 className="!transition-[background-color,transform] !duration-150 active:scale-[0.97]"
               >
-                Agenda tu diagnóstico
+                Cotiza tu proyecto
               </ButtonLink>
             </div>
           </Container>

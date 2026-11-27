@@ -80,19 +80,34 @@ export function ContactForm() {
             />
           </div>
         </div>
-        <div>
-          <label htmlFor="telefono" className={labelCls}>
-            {f.phone}
-          </label>
-          <input
-            id="telefono"
-            name="telefono"
-            type="tel"
-            autoComplete="tel"
-            placeholder={f.phonePh}
-            required
-            className={field}
-          />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="telefono" className={labelCls}>
+              {f.phone}
+            </label>
+            <input
+              id="telefono"
+              name="telefono"
+              type="tel"
+              autoComplete="tel"
+              placeholder={f.phonePh}
+              required
+              className={field}
+            />
+          </div>
+          <div>
+            <label htmlFor="correo" className={labelCls}>
+              {f.email} <span className="font-normal text-muted">{f.optional}</span>
+            </label>
+            <input
+              id="correo"
+              name="correo"
+              type="email"
+              autoComplete="email"
+              placeholder={f.emailPh}
+              className={field}
+            />
+          </div>
         </div>
         <div>
           <label htmlFor="mensaje" className={labelCls}>

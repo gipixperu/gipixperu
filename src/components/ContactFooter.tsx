@@ -1,5 +1,5 @@
 import { Check, Globe, Mail, MapPin, MessageCircle } from "lucide-react";
-import { contact, nav, site, social, whatsappUrl } from "@/content/site";
+import { contact, developer, nav, site, social, whatsappUrl } from "@/content/site";
 import { Container, Logo, WhatsAppIcon, linkedinPaths } from "./ui";
 import { ContactForm } from "./ContactForm";
 import { CurrentYear } from "./CurrentYear";
@@ -176,8 +176,14 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-line">
-        <Container className="py-5 pr-20 text-[15px] text-muted">
-          © <CurrentYear /> {site.name}. Todos los derechos reservados.
+        {/* pr-20 deja libre la esquina del botón flotante de WhatsApp */}
+        <Container className="flex flex-col gap-2 py-5 pr-20 text-[15px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <CurrentYear /> {site.name}. Todos los derechos reservados.
+          </p>
+          <p>
+            Desarrollado por: <span className="font-medium text-fg/80">{developer.email}</span>
+          </p>
         </Container>
       </div>
     </footer>
