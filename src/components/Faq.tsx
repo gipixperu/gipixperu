@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, MessageCircle, Plus } from "lucide-react";
 import { faq, whatsappUrl } from "@/content/site";
-import { Container, SectionLabel, SectionTitle } from "./ui";
+import { Container, SectionLabel, SectionTitle, revealDelay } from "./ui";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -12,7 +12,7 @@ export function Faq() {
     <section id="preguntas" className="border-t border-line py-14 sm:py-16">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         {/* Columna izquierda: título y salida a WhatsApp (fija al bajar en escritorio) */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="reveal lg:sticky lg:top-28 lg:self-start">
           <SectionLabel>{faq.label}</SectionLabel>
           <SectionTitle>{faq.title}</SectionTitle>
 
@@ -35,7 +35,7 @@ export function Faq() {
         </div>
 
         {/* Columna derecha: lista numerada */}
-        <ol className="border-t border-line">
+        <ol className="reveal border-t border-line" style={revealDelay(100)}>
           {faq.items.map((it, i) => {
             const isOpen = open === i;
             const num = String(i + 1).padStart(2, "0");
@@ -89,7 +89,7 @@ export function Faq() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="pb-6 pl-13 pr-12 text-sm leading-relaxed text-muted sm:pl-16 sm:text-base">
+                    <p className="pb-6 pl-13 pr-12 text-base leading-relaxed text-muted sm:pl-16">
                       {it.a}
                     </p>
                   </div>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ClipboardList, CodeXml, Handshake, Search, type LucideIcon } from "lucide-react";
 import { process } from "@/content/site";
-import { Container, SectionLabel, SectionTitle } from "./ui";
+import { Container, SectionLabel, SectionTitle, revealDelay } from "./ui";
 
 // Un icono por paso, en el mismo orden que process.steps.
 const stepIcons: LucideIcon[] = [Search, ClipboardList, CodeXml, Handshake];
@@ -55,10 +55,12 @@ export function Process() {
   return (
     <section id="metodologia" className="border-t border-line py-14 sm:py-16">
       <Container>
-        <SectionLabel>{process.label}</SectionLabel>
-        <SectionTitle>{process.title}</SectionTitle>
+        <div className="reveal">
+          <SectionLabel>{process.label}</SectionLabel>
+          <SectionTitle>{process.title}</SectionTitle>
+        </div>
 
-        <ol ref={listRef} className="mt-10 grid lg:grid-cols-4">
+        <ol ref={listRef} className="reveal mt-10 grid lg:grid-cols-4" style={revealDelay(100)}>
           {steps.map((s, i) => {
             const Icon = stepIcons[i] ?? Search;
             const lit = progress >= i - 0.001;
@@ -109,12 +111,12 @@ export function Process() {
                   <h3 className="flex flex-wrap items-center gap-2 text-lg font-semibold lg:justify-center">
                     {s.title}
                     {i === 0 && (
-                      <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent-soft">
+                      <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[13px] font-semibold uppercase tracking-wider text-accent-soft">
                         {process.freeLabel}
                       </span>
                     )}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted lg:mx-auto lg:max-w-[16rem]">
+                  <p className="mt-2 text-base leading-relaxed text-muted lg:mx-auto lg:max-w-[16rem]">
                     {s.text}
                   </p>
                 </div>

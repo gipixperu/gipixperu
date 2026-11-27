@@ -1,14 +1,15 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cases, problem, services, site } from "@/content/site";
-import { Container, Icon, SectionLabel, SectionTitle } from "./ui";
+import { Container, Icon, SectionLabel, SectionTitle, revealDelay } from "./ui";
+import { ServicesTabs } from "./ServicesTabs";
 
 export function Problem() {
   return (
     <section className="border-t border-line py-14 sm:py-16">
       {/* Lista editorial (mismo esquema que FAQ): se distingue de las tarjetas de Servicios */}
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="reveal lg:sticky lg:top-28 lg:self-start">
           <SectionLabel>{problem.label}</SectionLabel>
           <SectionTitle>{problem.title}</SectionTitle>
           <p className="mt-6 lg:mt-8">
@@ -27,8 +28,8 @@ export function Problem() {
         </div>
 
         <ul className="divide-y divide-line border-y border-line">
-          {problem.items.map((it) => (
-            <li key={it.title} className="flex gap-5 py-6 sm:gap-6">
+          {problem.items.map((it, i) => (
+            <li key={it.title} className="reveal flex gap-5 py-6 sm:gap-6" style={revealDelay(i * 60)}>
               {/* Tono rojizo apagado: el naranja queda para las soluciones */}
               <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-red-500/10 text-red-300/80 ring-1 ring-red-400/15">
                 <Icon name={it.icon} className="size-5" />
@@ -45,64 +46,16 @@ export function Problem() {
   );
 }
 
-function ServiceIcon({ name }: { name: string }) {
-  return (
-    <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent-soft ring-1 ring-accent/25">
-      <Icon name={name} className="size-6" />
-    </span>
-  );
-}
-
-function ServiceLink({ label, href, external }: { label: string; href: string; external: boolean }) {
-  return (
-    <a
-      href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group/link mt-6 inline-flex items-center gap-2 text-sm font-medium text-fg transition-colors hover:text-accent-soft"
-    >
-      {label}
-      <ArrowRight
-        className="size-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5"
-        aria-hidden="true"
-      />
-    </a>
-  );
-}
-
 export function Services() {
   return (
     <section id="servicios" className="border-t border-line py-14 sm:py-16">
       <Container>
-        <SectionLabel>{services.label}</SectionLabel>
-        <SectionTitle className="max-w-2xl">{services.title}</SectionTitle>
-
-        {/* Un bloque por grupo, con las mismas tarjetas de siempre */}
-        <div className="mt-10 space-y-10">
-          {services.groups.map((g) => (
-            <div key={g.name}>
-              <h3 className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-accent-soft">
-                {g.name}
-              </h3>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {g.items.map((it) => (
-                  <article
-                    key={it.id}
-                    className="flex flex-col rounded-2xl border border-line bg-surface p-7 transition-colors duration-300 hover:border-accent/50"
-                  >
-                    <ServiceIcon name={it.icon} />
-                    <h4 className="mt-5 text-lg font-semibold">{it.title}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{it.text}</p>
-                    {it.link && (
-                      <div className="mt-auto">
-                        <ServiceLink {...it.link} />
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="reveal">
+          <SectionLabel>{services.label}</SectionLabel>
+          <SectionTitle className="max-w-2xl">{services.title}</SectionTitle>
         </div>
+
+        <ServicesTabs />
       </Container>
     </section>
   );
@@ -112,9 +65,11 @@ export function UseCases() {
   return (
     <section id="casos" className="border-t border-line py-14 sm:py-16">
       <Container>
-        <SectionLabel>{cases.label}</SectionLabel>
-        <SectionTitle>{cases.title}</SectionTitle>
-        <p className="mt-4 max-w-xl text-balance leading-relaxed text-muted">{cases.subtitle}</p>
+        <div className="reveal">
+          <SectionLabel>{cases.label}</SectionLabel>
+          <SectionTitle>{cases.title}</SectionTitle>
+          <p className="mt-4 max-w-xl text-balance leading-relaxed text-muted">{cases.subtitle}</p>
+        </div>
 
         <div className="mt-10 space-y-14 lg:space-y-20">
           {cases.items.map((c, i) => {
@@ -136,7 +91,7 @@ export function UseCases() {
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   tabIndex={-1}
                   aria-hidden="true"
-                  className={`group block overflow-hidden rounded-xl border border-line bg-surface-2 shadow-2xl shadow-black/40 transition-[border-color,translate] duration-300 ease-out hover:-translate-y-1 hover:border-accent-soft/40 ${
+                  className={`reveal group block overflow-hidden rounded-xl border border-line bg-surface-2 shadow-2xl shadow-black/40 transition-[border-color,translate] duration-300 ease-out hover:-translate-y-1 hover:border-accent-soft/40 ${
                     reversed ? "lg:order-2" : ""
                   }`}
                 >
@@ -146,7 +101,7 @@ export function UseCases() {
                       <span className="size-2.5 rounded-full bg-line" />
                       <span className="size-2.5 rounded-full bg-line" />
                     </span>
-                    <span className="flex-1 truncate rounded-md bg-bg px-3 py-1 text-center text-[11px] text-muted">
+                    <span className="flex-1 truncate rounded-md bg-bg px-3 py-1 text-center text-[13px] text-muted">
                       {host}
                     </span>
                   </div>
@@ -163,23 +118,24 @@ export function UseCases() {
                 </a>
 
                 {/* Texto */}
-                <div className={reversed ? "lg:order-1" : ""}>
+                <div className={`reveal ${reversed ? "lg:order-1" : ""}`} style={revealDelay(100)}>
                   <h3 className="text-2xl font-semibold tracking-tight">{c.title}</h3>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {c.tags.map((t) => (
                       <li
                         key={t}
-                        className="rounded-full border border-line px-3 py-1 text-xs text-muted"
+                        className="rounded-full border border-line px-3 py-1 text-sm text-muted"
                       >
                         {t}
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 leading-relaxed text-muted">
-                    <strong className="font-medium text-fg">Antes:</strong> {c.before}
+                  {/* "Antes" y luego "Ahora": el cambio se cuenta en orden */}
+                  <p className="reveal mt-6 text-lg leading-relaxed text-muted" style={revealDelay(180)}>
+                    <strong className="font-medium text-accent-soft">Antes:</strong> {c.before}
                   </p>
-                  <p className="mt-3 leading-relaxed text-muted">
-                    <strong className="font-medium text-fg">Ahora:</strong> {c.after}
+                  <p className="reveal mt-4 text-lg leading-relaxed text-muted" style={revealDelay(260)}>
+                    <strong className="font-medium text-accent-soft">Ahora:</strong> {c.after}
                   </p>
                   <a
                     href={c.url}

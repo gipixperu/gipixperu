@@ -21,7 +21,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${grotesk.variable} ${poppins.variable} h-full antialiased`}>
+    <html
+      lang="es"
+      className={`${grotesk.variable} ${poppins.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Marca que hay JS antes del primer pintado: así .reveal solo oculta
+            contenido cuando RevealObserver podrá mostrarlo (ver globals.css). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.setAttribute("data-js","")`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

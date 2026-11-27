@@ -1,0 +1,23 @@
+<!doctype html>
+<!--
+  Molde para Netlify Forms. Netlify lee este archivo al publicar y registra el
+  formulario "contacto". El formulario real (src/components/ContactForm.tsx)
+  envía sus datos aquí con fetch. Si agregas o cambias un campo allá, cámbialo
+  también aquí con el mismo "name", o Netlify lo ignorará.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Formulario de contacto</title>
+  </head>
+  <body>
+    <form name="contacto" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contacto" />
+      <input name="bot-field" />
+      <input name="nombre" type="text" />
+      <input name="empresa" type="text" />
+      <input name="telefono" type="tel" />
+      <textarea name="mensaje"></textarea>
+    </form>
+  </body>
+</html>

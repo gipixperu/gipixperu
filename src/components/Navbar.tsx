@@ -106,10 +106,10 @@ export function Navbar() {
     >
       <Container className="flex h-16 items-center justify-between">
         <a href="#" aria-label={`${site.name}, ir al inicio`} className="whitespace-nowrap">
-          <Logo className="text-2xl" />
+          <Logo className="text-[28px] md:text-[26px] lg:text-[28px]" />
         </a>
 
-        <nav aria-label="Principal" className="relative hidden h-full items-center gap-8 md:flex">
+        <nav aria-label="Principal" className="relative hidden h-full items-center gap-6 md:flex lg:gap-8">
           {nav.map((l) => {
             const isActive = active === l.href;
             return (
@@ -120,7 +120,7 @@ export function Navbar() {
                 }}
                 href={l.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative flex h-full items-center text-sm transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-line after:transition-transform after:duration-200 after:ease-out ${
+                className={`relative flex h-full items-center text-base transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-line after:transition-transform after:duration-200 after:ease-out ${
                   isActive ? "text-fg" : "text-muted hover:text-fg hover:after:scale-x-100"
                 }`}
               >
@@ -138,7 +138,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <ButtonLink
             href="#contacto"
-            className="group max-sm:!hidden !py-2 !transition-[background-color,transform] !duration-150 active:scale-[0.97]"
+            className="group max-sm:!hidden !py-2 !text-[15px] !transition-[background-color,transform] !duration-150 active:scale-[0.97]"
           >
             Agenda tu diagnóstico
             <ArrowRight
@@ -187,7 +187,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 aria-current={active === l.href ? "location" : undefined}
                 style={{ transitionDelay: open ? `${60 + i * 30}ms` : "0ms" }}
-                className={`py-3 text-sm transition-[color,opacity,transform] duration-200 ease-out hover:text-fg ${
+                className={`py-3 text-[17px] transition-[color,opacity,transform] duration-200 ease-out hover:text-fg ${
                   active === l.href ? "text-fg" : "text-muted"
                 } ${open ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"}`}
               >

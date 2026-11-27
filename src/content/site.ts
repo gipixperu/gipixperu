@@ -7,17 +7,17 @@ export const site = {
   location: data.empresa.ubicacion,
   email: data.empresa.correo,
   web: data.empresa.web,
-  whatsapp: "51999999999", // [Reemplazar] número con código de país, sin +
+  whatsapp: "51967150541", // número con código de país (51 = Perú), sin +
+  whatsappDisplay: "+51 967 150 541", // cómo se muestra escrito en la página
   whatsappText: "Hola, quiero agendar un diagnóstico gratis.",
   whatsappIaText: "Hola, quiero probar un agente de IA para mi empresa.",
   year: 2026,
 };
 
-// [Reemplazar] enlaces reales de cada red. Para ocultar una red, bórrala de la lista.
+// Redes del footer. Para ocultar una, bórrala de la lista. Íconos disponibles:
+// linkedin, instagram, facebook, tiktok. [Reemplazar] el "#" de TikTok por su enlace.
 export const social = [
-  { name: "LinkedIn", icon: "linkedin", href: "#" },
-  { name: "Instagram", icon: "instagram", href: "#" },
-  { name: "Facebook", icon: "facebook", href: "#" },
+  { name: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/gipix/" },
   { name: "TikTok", icon: "tiktok", href: "#" },
 ] as const;
 
@@ -131,6 +131,56 @@ export const process = {
   })),
 };
 
+// Sección "Clientes" (antes de Casos). Logos en public/clientes/ (PNG transparente o SVG).
+// width/height: tamaño real del archivo, para que la imagen no salte al cargar.
+// sector: rubro del cliente. work: qué se le hizo. href vacío = tarjeta sin enlace.
+export const clients = {
+  label: "Clientes",
+  title: "Empresas que ya confían en nosotros",
+  items: [
+    {
+      name: "Beca Azul Ingenieros y Consultores",
+      logo: "/clientes/beca-azul-logo.png",
+      width: 469,
+      height: 152,
+      sector: "Ingeniería y consultoría",
+      work: "Sistema de control a medida",
+      href: "https://checkid.beca-azul.com/",
+      cta: "Ver sistema",
+    },
+    {
+      name: "TopBeauty",
+      logo: "/clientes/topbeauty-logo.png",
+      width: 699,
+      height: 160,
+      sector: "Cosméticos y cuidado personal",
+      work: "Integración de pagos con Yape",
+      href: "https://topbeauty.pe/",
+      cta: "Ver web",
+    },
+    {
+      name: "Latam Energy Services",
+      logo: "/clientes/latam-energy-logo.png",
+      width: 330,
+      height: 160,
+      sector: "Energía e industria",
+      work: "Sistema de catálogo y cotización",
+      href: "https://latamenergyservices.com/",
+      cta: "Ver web",
+    },
+    {
+      name: "Solutions Mech Perú",
+      logo: "/clientes/solutions-mech-logo.png",
+      width: 438,
+      height: 160,
+      sector: "Servicios mecánicos", // [Reemplazar] rubro real
+      work: "Sistema de cotización",
+      href: "https://solutionmechperu.com/nosotros",
+      cta: "Ver web",
+    },
+  ],
+};
+
 export const cases = {
   label: "Casos de uso",
   title: "Pruébalo tú mismo",
@@ -221,6 +271,7 @@ export const contact = {
   title: data.cta_final.titulo,
   checks: ["Analizamos tu negocio", "Te recomendamos la mejor opción", "Te enviamos los pasos a seguir"],
   chatLink: "o escríbenos por WhatsApp",
+  directLabel: "¿Prefieres escribirnos directo?",
   form: {
     name: "Nombre",
     company: "Empresa",
@@ -229,6 +280,10 @@ export const contact = {
     message: "¿Qué necesitas?",
     messagePh: "Ej.: una tienda online, una landing para mis anuncios…",
     submit: "Agenda tu diagnóstico gratis",
+    sending: "Enviando…",
+    sent: "¡Recibido! Te escribiremos pronto",
+    error: "No se pudo enviar. Inténtalo de nuevo o",
+    errorCta: "escríbenos por WhatsApp",
     note: "Sin compromiso",
   },
 };
