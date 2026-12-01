@@ -75,7 +75,9 @@ export function UseCases() {
           {cases.items.map((c, i) => {
             const reversed = i % 2 === 1;
             // Demos propias (ruta relativa) se muestran bajo el dominio de la web.
-            const host = c.url.startsWith("/") ? `${site.web}${c.url}` : new URL(c.url).host;
+            // display: dirección a mostrar cuando el enlace no es una página (p. ej., WhatsApp).
+            const host =
+              c.display ?? (c.url.startsWith("/") ? `${site.web}${c.url}` : new URL(c.url).host);
             const external = !c.url.startsWith("/");
             return (
               <article
@@ -142,7 +144,7 @@ export function UseCases() {
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="group mt-7 inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2.5 text-sm font-medium transition-[border-color,color,scale] duration-150 hover:border-accent-soft hover:text-accent-soft active:scale-[0.97]"
                   >
-                    {cases.demoCta}
+                    {c.cta ?? cases.demoCta}
                     <span className="sr-only">: {c.title}</span>
                     {/* ↗ solo si abre en otra pestaña */}
                     {external ? (
