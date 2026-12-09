@@ -1,5 +1,5 @@
 import { Check, Globe, Mail, MapPin, MessageCircle } from "lucide-react";
-import { contact, developer, nav, site, social, whatsappUrl } from "@/content/site";
+import { contact, developer, footerNav, site, social, whatsappUrl } from "@/content/site";
 import { Container, Logo, WhatsAppIcon, linkedinPaths } from "./ui";
 import { ContactForm } from "./ContactForm";
 import { CurrentYear } from "./CurrentYear";
@@ -141,8 +141,7 @@ export function Footer() {
         <nav aria-label="Pie de página">
           <h3 className="text-base font-medium uppercase tracking-[0.18em] text-fg">Navegación</h3>
           <ul className="mt-4 space-y-4 text-[17px]">
-            {/* El menú de arriba ya tiene el botón de contacto; aquí se agrega como enlace */}
-            {[...nav, { label: "Contacto", href: "#contacto" }].map((l) => (
+            {footerNav.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className={footerLink}>
                   {l.label}

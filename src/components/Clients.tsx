@@ -57,7 +57,7 @@ export function Clients() {
           <SectionLabel>{clients.label}</SectionLabel>
           <SectionTitle>{clients.title}</SectionTitle>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {clients.items.map((c, i) => (
             <li key={c.name} className="reveal" style={revealDelay(60 + i * 60)}>
               <ClientCard c={c} />

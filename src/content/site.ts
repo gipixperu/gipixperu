@@ -37,8 +37,15 @@ export const nav = [
   { label: "Servicios", href: "#servicios" },
   { label: "Clientes", href: "#clientes" },
   { label: "Casos", href: "#casos" },
+  { label: "Nosotros", href: "#nosotros" },
   { label: "Metodología", href: "#metodologia" },
+];
+
+// El pie suma lo que no entra arriba: Preguntas y Contacto (el menú ya tiene su botón).
+export const footerNav = [
+  ...nav,
   { label: "Preguntas", href: "#preguntas" },
+  { label: "Contacto", href: "#contacto" },
 ];
 
 export const hero = {
@@ -164,7 +171,7 @@ export const team = {
     {
       name: "Russell Bardales",
       role: "Cofundador · Desarrollo y sistemas",
-      photo: "/equipo/roberth-bardales.png",
+      photo: "/equipo/roberth-bardales-sin-logo.png",
       width: 800,
       height: 800,
       zoom: 1,
@@ -204,7 +211,7 @@ export const clients = {
       width: 699,
       height: 160,
       sector: "Cosméticos y cuidado personal",
-      work: "Integración de pagos con Yape",
+      work: "Integración de pasarela de pagos",
       href: "https://topbeauty.pe/",
       cta: "Ver web",
     },
@@ -226,6 +233,16 @@ export const clients = {
       sector: "Servicios mecánicos", // [Reemplazar] rubro real
       work: "Sistema de cotización",
       href: "https://solutionmechperu.com/nosotros",
+      cta: "Ver web",
+    },
+    {
+      name: "Limablue",
+      logo: "/clientes/limablue-logo.png",
+      width: 335,
+      height: 160,
+      sector: "Podología y salud del pie",
+      work: "Consultoría en web, sistemas y automatización",
+      href: "https://limablue.com/",
       cta: "Ver web",
     },
   ],
@@ -250,26 +267,14 @@ export const cases = {
       after: "tu tienda en WooCommerce recibe pedidos y pagos con Yape, sin coordinar cada venta.",
     },
     {
-      slug: "catalogo-whatsapp",
-      title: "Catálogo con pedido por WhatsApp",
-      tags: ["Vende en línea", "Catálogo web", "WhatsApp", "Cotizaciones"],
-      image: "/casos/catalogo-whatsapp.webp",
-      width: 1280,
-      height: 583,
-      alt: "Catálogo web con buscador que sugiere productos y precios, y botón de cotizar por WhatsApp",
-      url: "https://catalogo.gipixperu.com",
-      before: "los clientes preguntan el precio por chat, producto por producto.",
-      after: "encuentran el producto con el buscador, ven el precio y piden su cotización por WhatsApp con un clic.",
-    },
-    {
       slug: "chatbot-ia",
       title: "Chatbot de WhatsApp con IA",
       tags: ["Agentes de IA", "WhatsApp", "Recomendaciones", "Precios y stock"],
-      // Captura del panel interno (recursos/fotos/chat.png) con los teléfonos tapados.
+      // Captura del panel interno (recursos/fotos/chat2.png) con los teléfonos tapados.
       image: "/casos/chatbot-ia.webp",
       width: 1280,
-      height: 624,
-      alt: "Panel de WhatsApp donde el chatbot recomienda productos para el acné con su precio y stock",
+      height: 694,
+      alt: "Panel de WhatsApp donde el chatbot responde el precio y el stock de productos de cosmética",
       // chat.gipixperu.com es el panel interno (pide iniciar sesión); la demo pública es
       // el chatbot de prueba por WhatsApp. display: lo que se ve en la barra de dirección.
       url: whatsappIaUrl,
@@ -279,16 +284,41 @@ export const cases = {
       after: "un chatbot que recomienda productos y responde precios y stock al instante, las 24 horas.",
     },
     {
+      slug: "catalogo-whatsapp",
+      title: "Catálogo con pedido por WhatsApp",
+      tags: ["Vende en línea", "Catálogo web", "WhatsApp", "Cotizaciones"],
+      image: "/casos/catalogo-whatsapp.webp",
+      width: 1280,
+      height: 593,
+      alt: "Catálogo web con buscador que sugiere productos y precios, y botón de cotizar por WhatsApp",
+      url: "https://catalogo.gipixperu.com",
+      before: "los clientes preguntan el precio por chat, producto por producto.",
+      after: "encuentran el producto con el buscador, ven el precio y piden su cotización por WhatsApp con un clic.",
+    },
+    {
       slug: "tienda-online",
       title: "Tienda online a medida",
       tags: ["Vende en línea", "E-commerce", "Mercado Pago", "Carrito de compras"],
       image: "/casos/tienda-online.webp",
       width: 1280,
-      height: 624,
+      height: 591,
       alt: "Página de inicio de una tienda online de tecnología con categorías, buscador, banner y productos populares",
       url: "https://tienda.gipixperu.com",
       before: "vendes solo por redes sociales y cada pedido se coordina a mano.",
       after: "tu tienda abierta las 24 horas, con carrito de compras y pago en línea con Mercado Pago.",
+    },
+    {
+      slug: "asistente-contable",
+      title: "Asistente contable con IA",
+      tags: ["Agentes de IA", "Facturas y boletas", "Lectura de datos", "Aprobaciones"],
+      // Captura de recursos/fotos/contable.JPG con el correo y los RUC tapados.
+      image: "/casos/asistente-contable.webp",
+      width: 1280,
+      height: 582,
+      alt: "Panel contable con la lista de facturas y boletas, sus montos y su estado de revisión",
+      url: "https://contable-ia.duckdns.org/",
+      before: "digitas a mano los datos de cada factura y boleta.",
+      after: "subes tus archivos y la IA aprueba sola los que están correctos; tú solo revisas los que tienen avisos.",
     },
     {
       slug: "sistema-gestion",
@@ -296,8 +326,8 @@ export const cases = {
       tags: ["Sistemas a medida", "ERP", "Usuarios y accesos", "En la nube"],
       image: "/casos/sistema-gestion.webp",
       width: 1280,
-      height: 624,
-      alt: "Pantalla de acceso de un sistema de gestión empresarial",
+      height: 578,
+      alt: "Acceso a un sistema de gestión con módulos de recursos humanos, inventario y ventas, y una cuenta demo",
       url: "https://erp.gipixperu.com",
       before: "la información del negocio está repartida entre hojas de Excel y cuadernos.",
       after: "un sistema central con acceso por usuario para gestionar tu operación desde cualquier lugar.",
