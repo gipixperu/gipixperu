@@ -10,7 +10,7 @@ export const site = {
   whatsapp: "51967150541", // número con código de país (51 = Perú), sin +
   whatsappDisplay: "+51 967 150 541", // cómo se muestra escrito en la página
   whatsappText: "Hola, quiero agendar un diagnóstico gratis.",
-  whatsappIa: "15552051741", // número de prueba del chatbot de IA (+1 555 205 1741)
+  whatsappIa: "15556418867", // número de prueba del chatbot de IA (+1 555 641 8867)
   whatsappIaText: "Hola", // el chatbot de prueba atiende consultas de cosméticos
 };
 
